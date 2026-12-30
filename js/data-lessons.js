@@ -2,8 +2,7 @@ window.INF03_LESSONS = [
   {
     id: 'html',
     title: 'HTML5 i semantyka',
-    icon: 'fa-code',
-    color: '#e34f26',
+    icon: 'code',
     days: 'Dni 1–2',
     summary: 'Szkielet dokumentu, znaczniki semantyczne, tabele, formularze, odnośniki i obrazki zgodnie z kluczami CKE.',
     lessons: [
@@ -11,38 +10,39 @@ window.INF03_LESSONS = [
         id: 'html-skeleton',
         title: 'Szkielet HTML5 i semantyka strony',
         duration: '20 min',
-        theoryHtml: '<p>Każdy arkusz INF.03 zaczyna się od poprawnego szkieletu HTML5. Egzaminator sprawdza, czy strona ma deklarację <code>&lt;!DOCTYPE html&gt;</code>, język ustawiony na polski <code>lang="pl"</code>, kodowanie <code>UTF-8</code>, tytuł w <code>&lt;title&gt;</code> oraz podpięty arkusz stylów <code>&lt;link rel="stylesheet" href="styl.css"&gt;</code>.</p>' +
-          '<p>Układ strony buduje się ze znaczników semantycznych zamiast samych <code>&lt;div&gt;</code>:</p>' +
+        lang: 'html',
+        theoryHtml: '<p>Każdy arkusz INF.03 zaczyna się od poprawnego szkieletu HTML5. Punkty wpadają za deklarację <code>&lt;!DOCTYPE html&gt;</code>, język <code>lang="pl"</code>, kodowanie <code>UTF-8</code>, tytuł w <code>&lt;title&gt;</code> oraz dokładne podpięcie arkusza stylów przez <code>&lt;link rel="stylesheet" href="styl.css"&gt;</code>.</p>' +
+          '<p>Bloki strony buduj ze znaczników semantycznych zamiast samych <code>&lt;div&gt;</code>:</p>' +
           '<ul>' +
-          '<li><code>&lt;header&gt;</code> — baner, nagłówek strony lub sekcji.</li>' +
-          '<li><code>&lt;nav&gt;</code> — menu nawigacyjne z linkami.</li>' +
-          '<li><code>&lt;main&gt;</code> — główna zawartość strony (tylko raz na stronie).</li>' +
-          '<li><code>&lt;section&gt;</code> — tematyczny blok wewnątrz strony.</li>' +
-          '<li><code>&lt;aside&gt;</code> — panel boczny, dodatkowe informacje.</li>' +
-          '<li><code>&lt;footer&gt;</code> — stopka (np. numer PESEL lub tekst "Stronę wykonał...").</li>' +
+          '<li><code>&lt;header&gt;</code> — baner lub nagłówek strony.</li>' +
+          '<li><code>&lt;nav&gt;</code> — menu nawigacyjne z odnośnikami.</li>' +
+          '<li><code>&lt;main&gt;</code> — główna zawartość strony (raz na dokument).</li>' +
+          '<li><code>&lt;section&gt;</code> — wyodrębniony blok tematyczny.</li>' +
+          '<li><code>&lt;aside&gt;</code> — panel boczny.</li>' +
+          '<li><code>&lt;footer&gt;</code> — stopka (często tekst „Stronę wykonał:” + PESEL).</li>' +
           '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: gdy arkusz mówi „Podział strony na bloki: nagłówek, menu, blok główny, panel boczny, stopka”, od razu mapuj to 1:1 na header, nav, main/section, aside i footer. Pamiętaj, że dokładną nazwę pliku CSS (np. styl.css vs style.css) zawsze bierzesz z treści zadania.',
+        ckeTip: 'Mapuj schemat bloków z arkusza 1:1 na header, nav, main/section, aside i footer. Nazwę pliku CSS (np. styl.css, style.css lub styl1.css) i dokładną treść title zawsze przepisuj z treści zadania.',
         code: `<!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <title>Moja strona INF.03</title>
+  <title>Gry towarzyskie</title>
   <link rel="stylesheet" href="styl.css">
 </head>
 <body>
   <header>
-    <h1>Nagłówek strony</h1>
+    <h1>Klub Gier Towarzyskich</h1>
   </header>
   <nav>
     <a href="index.html">Strona główna</a>
-    <a href="galeria.html">Galeria</a>
+    <a href="gry.html">Lista gier</a>
   </nav>
   <main>
     <section>
-      <h2>Treść główna</h2>
+      <h2>Polecane tytuły</h2>
     </section>
     <aside>
-      <h3>Panel boczny</h3>
+      <h3>Godziny otwarcia</h3>
     </aside>
   </main>
   <footer>
@@ -52,70 +52,75 @@ window.INF03_LESSONS = [
 </html>`,
         traps: [
           'Brak atrybutu lang="pl" na znaczniku html.',
-          'Literówka w href arkusza stylów (styl.css zamiast styl1.css lub odwrotnie).',
-          'Zapomnienie o meta charset="UTF-8", przez co polskie znaki zmieniają się w krzaki.'
+          'Literówka w href arkusza stylów (np. style.css zamiast styl.css).',
+          'Brak meta charset="UTF-8" — polskie znaki zamieniają się w krzaki.'
         ]
       },
       {
         id: 'html-tables-links-images',
         title: 'Tabele, odnośniki i obrazki',
         duration: '20 min',
-        theoryHtml: '<p>Tabele w INF.03 służą do wyświetlania danych (często prosto z bazy MySQL). Zawsze stosuj poprawną strukturę: <code>&lt;table&gt;</code>, wiersz <code>&lt;tr&gt;</code>, komórka nagłówkowa <code>&lt;th&gt;</code> oraz zwykła komórka danych <code>&lt;td&gt;</code>. Do łączenia komórek służą atrybuty <code>colspan</code> (w poziomie) i <code>rowspan</code> (w pionie).</p>' +
-          '<p>Przy odnośnikach <code>&lt;a&gt;</code> sprawdź, czy polecenie wymaga otwarcia w nowej karcie — wtedy dodajesz <code>target="_blank"</code>. Dla obrazków <code>&lt;img&gt;</code> obowiązkowe są dwa atrybuty: <code>src</code> (dokładna nazwa pliku z rozszerzeniem) i <code>alt</code> (tekst alternatywny opisujący obraz).</p>',
-        ckeTip: 'Jak rozkminić polecenie: w tabelach z wynikiem zapytania SQL policz kolumny w sekcji „Zawartość kolumn” — tyle samo th i td musi mieć każdy wiersz. Jeśli w treści jest „odnośnik otwiera się w nowej karcie”, to punkt dostajesz wyłącznie za target="_blank".',
+        lang: 'html',
+        theoryHtml: '<p>Tabele wyświetlają dane statyczne albo wyniki zapytań SQL. Zachowuj hierarchię: <code>&lt;table&gt;</code>, wiersz <code>&lt;tr&gt;</code>, nagłówek <code>&lt;th&gt;</code>, komórka <code>&lt;td&gt;</code>. Komórki łączysz przez <code>colspan</code> (w poziomie) oraz <code>rowspan</code> (w pionie).</p>' +
+          '<p>W odnośnikach <code>&lt;a&gt;</code> otwarcie w nowej karcie wymaga <code>target="_blank"</code>. Każdy obrazek <code>&lt;img&gt;</code> musi mieć dwa atrybuty: <code>src</code> (dokładna nazwa pliku z rozszerzeniem) i <code>alt</code> (opis alternatywny).</p>',
+        ckeTip: 'W tabelach z danymi z bazy policz kolumny opisane w arkuszu — każdy wiersz tr musi mieć dokładnie tyle samo komórek th/td. Jeśli treść wymaga otwarcia linku w nowej karcie, punkt zależy wprost od target="_blank".',
         code: `<table>
   <tr>
-    <th>Nazwa</th>
-    <th>Cena</th>
+    <th>Nazwa gry</th>
+    <th>Czas (min)</th>
   </tr>
   <tr>
-    <td>Chleb</td>
-    <td>5,50 zł</td>
+    <td>Catan</td>
+    <td>75</td>
+  </tr>
+  <tr>
+    <td colspan="2">Łącznie w katalogu: 1 pozycja</td>
   </tr>
 </table>
 
 <p>
-  <a href="https://cke.gov.pl" target="_blank">Otwórz stronę CKE w nowej karcie</a>
+  <a href="https://cke.gov.pl" target="_blank">Arkusz w nowej karcie</a>
 </p>
 
-<img src="obraz.jpg" alt="Opis obrazka zgodny z poleceniem">`,
+<img src="plansza.png" alt="Plansza do gry towarzyskiej">`,
         traps: [
-          'Brak atrybutu alt w znaczniku img — to częsta strata łatwego punktu.',
-          'Zła wielkość liter w nazwie pliku w src (na serwerze Linux ma to znaczenie).',
-          'Mylenie colspan (łączenie kolumn w jednym wierszu) z rowspan (łączenie wierszy w jednej kolumnie).'
+          'Brak atrybutu alt w znaczniku img — najczęstsza strata prostego punktu.',
+          'Niezgodna wielkość liter lub rozszerzenie w src (np. .jpg zamiast .png).',
+          'Mylenie colspan (łączenie kolumn w wierszu) z rowspan (łączenie wierszy w kolumnie).'
         ]
       },
       {
         id: 'html-forms',
         title: 'Formularze: input, select i label',
         duration: '25 min',
-        theoryHtml: '<p>Formularz w PHP lub JS zawsze opakowujesz w znacznik <code>&lt;form&gt;</code>. Gdy dane idą do PHP, ustaw <code>method="post"</code> oraz <code>action="index.php"</code> (lub inny plik wskazany w arkuszu). Każde pole formularza wysyłane do PHP musi mieć atrybut <code>name</code>, a jeśli odczytuje je JavaScript — <code>id</code>.</p>' +
+        lang: 'html',
+        theoryHtml: '<p>Kontrolki dla PHP zamykaj w <code>&lt;form method="post" action="index.php"&gt;</code>. PHP czyta pola po atrybucie <code>name</code> (tablica <code>$_POST</code>), a JavaScript zwykle pobiera je po atrybucie <code>id</code>.</p>' +
           '<ul>' +
-          '<li><code>&lt;label for="id_pola"&gt;</code> — etykieta powiązana z polem (poprawia dostępność i bywa w kluczu).</li>' +
-          '<li><code>&lt;input type="text"&gt;</code>, <code>type="number"</code>, <code>type="password"</code>, <code>type="checkbox"</code>, <code>type="radio"</code>.</li>' +
+          '<li><code>&lt;label for="id_pola"&gt;</code> — etykieta powiązana z kontrolką.</li>' +
+          '<li><code>&lt;input&gt;</code> — typy <code>text</code>, <code>number</code>, <code>password</code>, <code>checkbox</code>, <code>radio</code>.</li>' +
           '<li><code>&lt;select&gt;</code> z elementami <code>&lt;option value="..."&gt;</code> — lista rozwijana.</li>' +
-          '<li><code>&lt;button type="submit"&gt;</code> lub <code>&lt;input type="submit" value="Wyślij"&gt;</code>.</li>' +
+          '<li><code>&lt;button type="submit"&gt;</code> dla PHP lub <code>&lt;button type="button" onclick="..."&gt;</code> dla JS.</li>' +
           '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: przeczytaj, czy przycisk ma wywołać skrypt PHP (wtedy form method="post" i button type="submit") czy skrypt JS (wtedy button type="button" onclick="funkcja()"). W JS unikniesz wtedy przypadkowego przeładowania strony!',
+        ckeTip: 'W zadaniu JS używaj button type="button", aby kliknięcie nie przeładowywało strony i nie czyściło wyniku. W zadaniu PHP sprawdź, czy każde pole ma dokładnie taki sam atrybut name, jaki później wpisujesz w $_POST[\'...\'].',
         code: `<form action="rezerwacja.php" method="post">
   <label for="imie">Imię:</label>
   <input type="text" id="imie" name="imie" required>
 
-  <label for="liczba">Liczba osób:</label>
-  <input type="number" id="liczba" name="liczba" min="1" max="10">
+  <label for="liczba">Liczba graczy:</label>
+  <input type="number" id="liczba" name="liczba" min="2" max="8">
 
-  <label for="pokoj">Typ pokoju:</label>
-  <select id="pokoj" name="pokoj">
-    <option value="standard">Standard</option>
-    <option value="premium">Premium</option>
+  <label for="gra">Wybierz grę:</label>
+  <select id="gra" name="gra">
+    <option value="catan">Catan</option>
+    <option value="uno">UNO</option>
   </select>
 
-  <button type="submit">Zarezerwuj</button>
+  <button type="submit">Zarezerwuj stolik</button>
 </form>`,
         traps: [
-          'Brak atrybutu name w input/select — wtedy $_POST w PHP jest pusty.',
-          'Użycie button bez type="button" w zadaniu JS, przez co kliknięcie przeładowuje stronę i kasuje wynik.',
-          'Różne wartości atrybutu for w label i id w input.'
+          'Brak atrybutu name w input lub select — wtedy $_POST w PHP jest pusty.',
+          'Zwykły button bez type="button" w formularzu JS — strona przeładowuje się i kasuje wynik.',
+          'Niezgodność wartości for w label z id odpowiedniego pola.'
         ]
       }
     ]
@@ -123,62 +128,62 @@ window.INF03_LESSONS = [
   {
     id: 'css',
     title: 'CSS3 i układ bloków',
-    icon: 'fa-palette',
-    color: '#2965f1',
+    icon: 'palette',
     days: 'Dzień 3',
-    summary: 'Selektory znaczników, klas i id, Flexbox i float, model pudełkowy oraz efekty wizualne wymagane w kluczach CKE.',
+    summary: 'Selektory znaczników, klas i #id, Flexbox i float, model pudełkowy oraz właściwości sprawdzane w kluczach CKE.',
     lessons: [
       {
         id: 'css-selectors',
         title: 'Selektory: znacznik vs klasa vs #id',
         duration: '15 min',
-        theoryHtml: '<p>W arkuszach INF.03 CKE bardzo dokładnie opisuje, dla jakiego selektora masz zapisać regułę CSS. Wyróżniamy trzy główne typy:</p>' +
+        lang: 'css',
+        theoryHtml: '<p>CKE ocenia nie tylko wygląd w przeglądarce, ale często też użycie właściwego selektora:</p>' +
           '<ul>' +
-          '<li><strong>Selektor znacznika</strong> (np. <code>header</code>, <code>table</code>, <code>h1</code>) — działa na wszystkie elementy danego typu.</li>' +
-          '<li><strong>Selektor klasy</strong> (np. <code>.karta</code>) — zaczyna się od kropki, można użyć wielokrotnie na stronie.</li>' +
-          '<li><strong>Selektor identyfikatora</strong> (np. <code>#lewy</code>) — zaczyna się od #, unikalny dla jednego elementu.</li>' +
-          '</ul>' +
-          '<p>Możesz też łączyć selektory potomka, np. <code>nav a</code> (wszystkie linki wewnątrz nav) albo <code>table td</code>.</p>',
-        ckeTip: 'Jak rozkminić polecenie: uwaga CKE na selektory znaczników! Jeśli zadanie pisze „Dla znacznika akapitu ustaw kolor biały”, to masz napisać p { color: white; }, a nie wymyślać własną klasę .tekst. Egzaminator może sprawdzać kod CSS bezpośrednio pod kątem selektorów.',
+          '<li><strong>Selektor znacznika</strong> (<code>table</code>, <code>p</code>, <code>header</code>) — obejmuje wszystkie elementy danego typu.</li>' +
+          '<li><strong>Selektor klasy</strong> (<code>.karta</code>) — zaczyna się od kropki, wielokrotnego użytku.</li>' +
+          '<li><strong>Selektor identyfikatora</strong> (<code>#panel</code>) — zaczyna się od <code>#</code>, unikalny dla jednego elementu.</li>' +
+          '<li><strong>Selektor potomka</strong> (<code>nav a</code>, <code>table td</code>) — stylowanie elementów zagnieżdżonych.</li>' +
+          '</ul>',
+        ckeTip: 'Gdy arkusz mówi „Dla znacznika tabeli” albo „Dla obrazów”, pisz selektor znacznika (table, img), a nie własną klasę (.tabela). Reguły wspólne dla dwóch bloków (np. header, footer) łącz przecinkiem.',
         code: `body {
   font-family: Arial, sans-serif;
   margin: 0;
-  background-color: #f4f4f4;
+  background-color: #f4f4f5;
 }
 
 header, footer {
-  background-color: #2c3e50;
-  color: white;
+  background-color: #1f2937;
+  color: #ffffff;
   text-align: center;
-  padding: 15px;
+  padding: 16px;
 }
 
 #panel-boczny {
   width: 25%;
-  background-color: #e9ecef;
+  background-color: #e4e4e7;
 }
 
 .karta {
-  background-color: white;
+  background-color: #ffffff;
   padding: 12px;
 }`,
         traps: [
-          'Pisanie klasy .tabela zamiast selektora znacznika table, gdy polecenie mówi „dla tabeli”.',
-          'Mylenie kropki (.) z hashem (#) przy klasach i identyfikatorach.',
-          'Zapomnienie średnika na końcu właściwości CSS, co psuje następną linię.'
+          'Zastępowanie selektora znacznika (np. table, p) wymyśloną klasą.',
+          'Mylenie kropki (.) dla klasy z hashem (#) dla identyfikatora.',
+          'Brak średnika na końcu linii — przeglądarka ignoruje kolejną deklarację.'
         ]
       },
       {
         id: 'css-layout',
         title: 'Układ bloków: Flexbox, float i model pudełkowy',
         duration: '25 min',
-        theoryHtml: '<p>Model pudełkowy (box model) składa się z treści, odstępu wewnętrznego <code>padding</code>, ramki <code>border</code> i marginesu zewnętrznego <code>margin</code>. Warto dodać <code>box-sizing: border-box;</code>, żeby padding nie rozpychał szerokości bloku poza 100%.</p>' +
-          '<p>Do układania bloków obok siebie na egzaminie masz dwie pewne metody:</p>' +
+        lang: 'css',
+        theoryHtml: '<p>Model pudełkowy składa się z treści, odstępu wewnętrznego (<code>padding</code>), obramowania (<code>border</code>) i marginesu zewnętrznego (<code>margin</code>). Dodaj na początku pliku <code>* { box-sizing: border-box; }</code>, aby <code>padding</code> i <code>border</code> nie powiększały szerokości kolumn ponad 100%.</p>' +
           '<ul>' +
-          '<li><strong>Flexbox</strong> (zalecany): ustawiasz <code>display: flex;</code> na kontenerze rodzicu (np. <code>main</code>), a dzieciom dajesz <code>width</code> (np. 30% i 70%).</li>' +
-          '<li><strong>Float</strong> (starsza metoda CKE): dajesz <code>float: left;</code> na blokach bocznych, a na stopce obowiązkowo <code>clear: both;</code>.</li>' +
+          '<li><strong>Flexbox</strong> (najbezpieczniejszy): ustaw <code>display: flex;</code> na rodzicu (np. <code>main</code>), a dzieciom podaj szerokości procentowe.</li>' +
+          '<li><strong>Float</strong> (starszy styl CKE): daj <code>float: left;</code> na kolumnach, a na stopce obowiązkowo <code>clear: both;</code>.</li>' +
           '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: gdy bloki „lewy” i „prawy” mają stać obok siebie, a stopka pod nimi, Flexbox na kontenerze głównym (display: flex) rozwiązuje problem bez ryzyka, że stopka wjedzie pod kolumnę.',
+        ckeTip: 'Jeśli dwa lub trzy bloki mają stać obok siebie, a stopka pod nimi, Flexbox na rodzicu eliminuje problem nachodzącej stopki. Zawsze sprawdzaj na końcu, czy suma szerokości kolumn wynosi dokładnie 100%.',
         code: `* {
   box-sizing: border-box;
 }
@@ -190,37 +195,38 @@ main {
 
 aside {
   width: 30%;
-  padding: 15px;
+  padding: 16px;
 }
 
 section {
   width: 70%;
-  padding: 15px;
+  padding: 16px;
 }
 
-/* Alternatywa klasyczna z float: */
+/* Klasyczna alternatywa z float: */
 .lewy { float: left; width: 30%; }
 .prawy { float: left; width: 70%; }
 footer { clear: both; }`,
         traps: [
-          'Brak clear: both na stopce przy użyciu float — stopka wtedy wchodzi na kolumny.',
-          'Suma szerokości kolumn przekraczająca 100% przez dodany padding bez box-sizing: border-box.',
-          'Ustawienie display: flex na elemencie dziecku zamiast na rodzicu.'
+          'Brak clear: both na stopce przy układzie na float.',
+          'Kolumny 30% + 70% + padding bez box-sizing: border-box spadają pod siebie.',
+          'Wpisanie display: flex na kolumnach zamiast na ich kontenerze rodzicu.'
         ]
       },
       {
         id: 'css-details',
-        title: 'Tabele, cienie, zaokrąglenia i pseudoklasy',
+        title: 'Tabele, box-shadow, zaokrąglenia i :hover / :active',
         duration: '20 min',
-        theoryHtml: '<p>CKE lubi konkretne, łatwe do sprawdzenia właściwości CSS3:</p>' +
+        lang: 'css',
+        theoryHtml: '<p>Najczęściej sprawdzane detale CSS3 w kluczach INF.03 (w tym INF.03-07-26.06-SG):</p>' +
           '<ul>' +
-          '<li><code>border-collapse: collapse;</code> — łączy podwójne ramki komórek tabeli w jedną linię.</li>' +
-          '<li><code>box-shadow: 2px 2px 8px gray;</code> — cień pod blokiem lub obrazkiem.</li>' +
-          '<li><code>border-radius: 10px;</code> — zaokrąglenie rogów.</li>' +
-          '<li><code>cursor: pointer;</code> — zmiana kursora na łapkę po najechaniu na element klikalny.</li>' +
-          '<li><code>:hover</code> i <code>:active</code> — pseudoklasy odpowiednio po najechaniu myszą i w trakcie kliknięcia.</li>' +
+          '<li><code>border-collapse: collapse;</code> — łączy podwójne linie obramowania tabeli w pojedynczą ramkę.</li>' +
+          '<li><code>box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);</code> — cień pod blokiem, kartą lub przyciskiem.</li>' +
+          '<li><code>border-radius: 8px;</code> — zaokrąglone rogi.</li>' +
+          '<li><code>cursor: pointer;</code> — kursor łapki na elementach klikalnych.</li>' +
+          '<li><code>:hover</code> — stan po najechaniu myszą; <code>:active</code> — stan w momencie przytrzymania kliknięcia.</li>' +
           '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: w zadaniach z tabelami niemal zawsze występuje „obramowanie pojedynczą linią” — to dokładnie border-collapse: collapse na znaczniku table. Z kolei „zmiana wyglądu przycisku po najechaniu kursorem” to selektor :hover.',
+        ckeTip: 'Sformułowanie „obramowanie pojedynczą linią” oznacza border-collapse: collapse na znaczniku table oraz border na th, td. Z kolei „efekt w chwili kliknięcia” lub „gdy przycisk jest wciśnięty” to pseudoklasa :active (nie :hover!).',
         code: `table {
   border-collapse: collapse;
   width: 80%;
@@ -228,31 +234,32 @@ footer { clear: both; }`,
 }
 
 th, td {
-  border: 1px solid #333;
-  padding: 8px;
+  border: 1px solid #3f3f46;
+  padding: 8px 12px;
 }
 
 button {
-  background-color: #2965f1;
-  color: white;
+  background-color: #1d4ed8;
+  color: #ffffff;
   border: none;
   border-radius: 6px;
   padding: 10px 16px;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 button:hover {
-  background-color: #1a4bb8;
+  background-color: #1e40af;
 }
 
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }`,
         traps: [
-          'Pisanie border-collapse na td zamiast na table (nie zadziała).',
-          'Wstawienie spacji przed dwukropkiem w button :hover zamiast button:hover.',
-          'Zapomnienie o cursor: pointer na klikalnym elemencie innym niż link a.'
+          'Wpisanie border-collapse: collapse na td lub tr zamiast na table.',
+          'Spacja przed dwukropkiem w button :active zamiast button:active.',
+          'Pomylenie pseudoklasy :hover (najechanie) z :active (kliknięcie).'
         ]
       }
     ]
@@ -260,86 +267,92 @@ button:active {
   {
     id: 'sql',
     title: 'XAMPP, phpMyAdmin i SQL',
-    icon: 'fa-database',
-    color: '#00758f',
+    icon: 'database',
     days: 'Dni 4–6',
-    summary: 'Konfiguracja XAMPP, import bazy utf8_polish_ci, poprawne zrzuty ekranu oraz 5 żelaznych wzorców zapytań SQL.',
+    summary: 'Uruchamianie XAMPP, baza utf8_polish_ci, poprawne zrzuty ekranu oraz kluczowe wzorce SQL z INF.03-07-26.06-SG.',
     lessons: [
       {
         id: 'sql-xampp',
         title: 'XAMPP, phpMyAdmin, import i zrzuty ekranu',
         duration: '20 min',
-        theoryHtml: '<p>Środowisko egzaminacyjne opiera się na XAMPP. W panelu sterowania uruchamiasz dwa moduły: <strong>Apache</strong> (serwer WWW dla PHP) oraz <strong>MySQL</strong> (baza danych). Swoje pliki strony zapisujesz w folderze <code>C:\\xampp\\htdocs\\nazwa_folderu</code> i otwierasz w przeglądarce przez <code>http://localhost/nazwa_folderu</code>.</p>' +
-          '<p>W phpMyAdmin (<code>http://localhost/phpmyadmin</code>) tworzysz nową bazę danych o dokładnej nazwie z arkusza i koniecznie wybierasz kodowanie <strong>utf8_polish_ci</strong> (lub utf8mb4_polish_ci, jeśli tak wskazano). Następnie w zakładce <strong>Import</strong> wgrywasz plik <code>.sql</code> z folderu arkusza.</p>' +
-          '<p>Zrzuty ekranu (np. <code>kw1.png</code>, <code>kw2.png</code>) muszą obejmować <strong>cały ekran wraz z paskiem zadań</strong> systemu oraz pokazywać wynik zapytania (i samo zapytanie, jeśli arkusz o to prosi).</p>',
-        ckeTip: 'Jak rozkminić polecenie: zapisuj wszystkie sprawdzone zapytania w pliku kwerendy.txt dokładnie z oznaczeniami (kw1:, kw2:, ...). Pamiętaj: zrzut bez paska zadań lub wycięty fragment okna w kluczu CKE potrafi wyzerować punkt!',
-        code: `-- Przykładowa struktura pliku kwerendy.txt
-kw1:
-SELECT imie, nazwisko FROM pracownicy WHERE dzial = 'IT';
+        lang: 'sql',
+        theoryHtml: '<p>W panelu XAMPP uruchom <strong>Apache</strong> (obsługa PHP) oraz <strong>MySQL</strong> (baza danych). Pliki strony umieść w <code>C:\\xampp\\htdocs\\PESEL</code> i testuj wyłącznie pod adresem <code>http://localhost/PESEL</code>.</p>' +
+          '<p>W <code>http://localhost/phpmyadmin</code> utwórz nową bazę danych o dokładnej nazwie z arkusza i ustaw metodę porównywania napisów <strong>utf8_polish_ci</strong> (polskie znaki i sortowanie). Następnie w zakładce <strong>Import</strong> wgraj dostarczony plik <code>.sql</code>.</p>' +
+          '<p>Zrzuty ekranu (<code>import.png</code>, <code>kw1.png</code>–<code>kw4.png</code>) wykonuj dla <strong>całego ekranu z widocznym paskiem zadań</strong> systemu.</p>',
+        ckeTip: 'Każde przetestowane zapytanie wklejaj od razu do pliku kwerendy.txt z numeracją kw1, kw2, kw3, kw4. Zrzut bez paska zadań albo sam wycinek tabeli potrafi wyzerować punkt za całą kwerendę.',
+        code: `-- Struktura pliku kwerendy.txt (baza gryTowarzyskie)
+-- Utworzenie bazy w phpMyAdmin: kodowanie utf8_polish_ci
 
-kw2:
-SELECT COUNT(*) AS 'Liczba' FROM pracownicy;`,
+-- kw1:
+SELECT nazwa, maxGraczy FROM gry WHERE maxGraczy > 4;
+
+-- kw2:
+SELECT COUNT(*) AS \`Liczba gier\` FROM gry;`,
         traps: [
-          'Otwieranie pliku PHP dwuklikiem z dysku (file://) zamiast przez http://localhost/... — PHP się wtedy nie wykona.',
-          'Utworzenie bazy z domyślnym latin1 zamiast utf8_polish_ci (psują się polskie znaki).',
-          'Robienie zrzutu ekranu samego okna przeglądarki bez paska zadań systemu.'
+          'Utworzenie bazy z domyślnym kodowaniem zamiast utf8_polish_ci.',
+          'Otwieranie pliku .php przez file:// zamiast przez http://localhost/...',
+          'Wycięcie okna przeglądarki na zrzucie kw1.png bez paska zadań.'
         ]
       },
       {
         id: 'sql-select-agg',
-        title: 'Wzorce SQL: SELECT, WHERE, agregacje i aliasy',
+        title: 'SELECT, WHERE, agregacje, aliasy i LIKE',
         duration: '25 min',
-        theoryHtml: '<p>Większość kwerend w INF.03 da się ułożyć z prostych klocków:</p>' +
+        lang: 'sql',
+        theoryHtml: '<p>Praktyczne klocki, z których złożysz większość zapytań INF.03:</p>' +
           '<ul>' +
-          '<li><code>SELECT kol1, kol2 FROM tabela WHERE warunek;</code> — podstawowy wybór wierszy.</li>' +
-          '<li>Funkcje agregujące: <code>AVG(kol)</code> (średnia), <code>COUNT(*)</code> (liczba wierszy), <code>MAX(kol)</code> (maksimum), <code>MIN(kol)</code> (minimum), <code>SUM(kol)</code> (suma).</li>' +
-          '<li>Alias z <code>AS</code>: gdy nazwa aliasu ma spacje lub polskie znaki, ujmuj ją w backticki <code>`Średnia cena`</code>.</li>' +
-          '<li>Wyszukiwanie fragmentu tekstu: <code>LIKE \'%tekst%\'</code> (procent oznacza dowolny ciąg znaków).</li>' +
+          '<li><code>SELECT kol1, kol2 FROM tabela WHERE warunek;</code> — wybór kolumn i filtr wierszy.</li>' +
+          '<li>Agregacje: <code>AVG(kol)</code> (średnia), <code>COUNT(*)</code> (liczba), <code>MAX(kol)</code> (maksimum), <code>MIN(kol)</code> (minimum), <code>SUM(kol)</code> (suma).</li>' +
+          '<li>Alias kolumny: gdy zawiera spacje lub polskie znaki, zapisuj go w backtickach: <code>AS `Średni czas`</code>.</li>' +
+          '<li><code>LIKE \'%karty%\'</code> — wyszukuje wiersze zawierające słowo „karty” w dowolnym miejscu tekstu.</li>' +
           '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: słowo „policz ile” = COUNT(*), „średnia” = AVG(), „najdroższy/największy” = MAX(), „zawiera słowo...” = LIKE \'%słowo%\'. Jeśli arkusz wymaga dokładnego nagłówka kolumny wynikowej, zawsze dodaj AS z backtickami.',
-        code: `-- 1. Prosty SELECT z warunkiem
-SELECT nazwa, cena FROM produkty WHERE cena > 20;
+        ckeTip: 'Tłumacz polecenia dosłownie: „ile gier” = COUNT(*), „średni czas” = AVG(czasRozgrywki), „potrzebne są karty” = LIKE \'%karty%\'. Zawsze sprawdzaj w tabeli w phpMyAdmin, czy nazwa kolumny jest pisana camelCase (np. czasRozgrywki) czy z podkreśleniem.',
+        code: `-- Prosty SELECT z warunkiem (baza gryTowarzyskie)
+SELECT nazwa, maxGraczy FROM gry WHERE maxGraczy > 4;
 
--- 2. Funkcje agregujące i alias z backtickami
-SELECT AVG(cena) AS \`Średnia cena\`, COUNT(*) AS \`Liczba\` FROM produkty;
+-- Agregacja i alias z backtickami (INF.03-07-26.06-SG)
+SELECT AVG(czasRozgrywki) AS \`Średni czas\`
+FROM gry
+WHERE minGraczy = 2 AND maxGraczy = 2;
 
--- 3. Wyszukiwanie fragmentu tekstu (LIKE)
-SELECT tytul FROM ksiazki WHERE tytul LIKE '%SQL%';`,
+-- Wyszukiwanie fragmentu tekstu LIKE (INF.03-07-26.06-SG)
+SELECT nazwa, czasRozgrywki, potrzebne
+FROM gry
+WHERE potrzebne LIKE '%karty%' AND maxGraczy < 4;`,
         traps: [
-          'Pisanie LIKE \'tekst\' bez znaków % — wtedy działa prawie jak = i nie znajdzie fragmentu.',
-          'Zapomnienie o backtickach przy aliasie ze spacją lub polskim znakiem.',
-          'Użycie WHERE zamiast HAVING przy filtrowaniu wyniku funkcji agregującej po GROUP BY.'
+          'Zapis LIKE \'karty\' bez znaków % — nie znajdzie tekstu typu „talia, karty”.',
+          'Brak backticków przy aliasie ze spacją lub polskim znakiem.',
+          'Użycie WHERE zamiast HAVING do filtrowania wyniku agregacji po GROUP BY.'
         ]
       },
       {
         id: 'sql-join-subquery-dml',
-        title: 'Podzapytania, INNER JOIN i modyfikacja danych',
+        title: 'Podzapytania, INNER JOIN oraz INSERT / UPDATE / DELETE',
         duration: '25 min',
-        theoryHtml: '<p>Gdy dane są rozdzielone na dwie tabele, używasz <code>INNER JOIN ... ON</code>, łącząc klucz obcy z kluczem głównym. Gdy trzeba porównać wynik do wartości wyliczonej z tabeli (np. cena większa od średniej lub najwyższa ocena jak w INF.03-07-26.06-SG), stosujesz <strong>podzapytanie zagnieżdżone</strong> w nawiasach.</p>' +
-          '<p>Do modyfikacji tabeli służą trzy polecenia DML:</p>' +
-          '<ul>' +
-          '<li><code>INSERT INTO tabela (kol1, kol2) VALUES (\'a\', \'b\');</code> — dodanie rekordu.</li>' +
-          '<li><code>UPDATE tabela SET kol1 = \'nowa\' WHERE id = 5;</code> — zmiana rekordu (zawsze z WHERE!).</li>' +
-          '<li><code>DELETE FROM tabela WHERE id = 5;</code> — usunięcie rekordu (zawsze z WHERE!).</li>' +
-          '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: przed uruchomieniem UPDATE lub DELETE zrób najpierw kopię bazy albo przetestuj sam warunek WHERE w zapytaniu SELECT. Jeden brak WHERE potrafi zmienić lub skasować całą tabelę.',
-        code: `-- 4. Podzapytanie zagnieżdżone (jak w INF.03-07-26.06-SG)
-SELECT nazwa, ocena FROM firmy
-WHERE ocena = (SELECT MAX(ocena) FROM firmy);
+        lang: 'sql',
+        theoryHtml: '<p>Gdy trzeba znaleźć rekord równy maksimum lub średniej z całej tabeli (klasyk INF.03-07-26.06-SG), użyj <strong>podzapytania zagnieżdżonego</strong> w nawiasach — nie mieszaj zwykłej kolumny z <code>MAX()</code> bez podzapytania lub <code>GROUP BY</code>.</p>' +
+          '<p>Dane z dwóch powiązanych tabel łączysz przez <code>INNER JOIN ... ON</code>. Do modyfikacji służą <code>INSERT</code>, <code>UPDATE</code> i <code>DELETE</code>.</p>',
+        ckeTip: 'Gdy arkusz pyta o „nazwę gry o najdłuższym czasie rozgrywki” bez limitu ORDER BY ... LIMIT 1, najbezpieczniejszy wzorzec CKE to podzapytanie: WHERE czasRozgrywki = (SELECT MAX(czasRozgrywki) FROM gry) — zwróci też wszystkie gry z remisem!',
+        code: `-- Podzapytanie zagnieżdżone (INF.03-07-26.06-SG)
+SELECT nazwa, czasRozgrywki
+FROM gry
+WHERE czasRozgrywki = (SELECT MAX(czasRozgrywki) FROM gry);
 
--- 5. INNER JOIN dwóch tabel
+-- INNER JOIN dwóch tabel
 SELECT k.imie, k.nazwisko, z.data_zamowienia
 FROM klienci k
 INNER JOIN zamowienia z ON k.id = z.klient_id;
 
--- 6. INSERT, UPDATE, DELETE
-INSERT INTO klienci (imie, nazwisko) VALUES ('Jan', 'Kowalski');
-UPDATE klienci SET imie = 'Anna' WHERE id = 3;
-DELETE FROM klienci WHERE id = 4;`,
+-- Modyfikacja danych (zawsze sprawdzaj WHERE!)
+INSERT INTO gry (nazwa, minGraczy, maxGraczy, czasRozgrywki, potrzebne)
+VALUES ('Dobble', 2, 8, 15, 'karty');
+
+UPDATE gry SET czasRozgrywki = 20 WHERE nazwa = 'Dobble';
+DELETE FROM gry WHERE nazwa = 'Dobble';`,
         traps: [
-          'Brak warunku ON w INNER JOIN — powstaje iloczyn kartezjański (wszystko z wszystkim).',
-          'Brak WHERE w UPDATE lub DELETE, co modyfikuje/usuwa wszystkie wiersze w tabeli.',
-          'Podanie w INSERT VALUES innej liczby wartości niż kolumn w nawiasie.'
+          'Pisanie WHERE czasRozgrywki = MAX(czasRozgrywki) bez podzapytania (błąd SQL).',
+          'Brak klauzuli WHERE w UPDATE lub DELETE — zmienia lub usuwa całą tabelę.',
+          'Brak warunku ON w INNER JOIN — powstaje iloczyn kartezjański.'
         ]
       }
     ]
@@ -347,18 +360,18 @@ DELETE FROM klienci WHERE id = 4;`,
   {
     id: 'js',
     title: 'JavaScript DOM',
-    icon: 'fa-js',
-    color: '#f7df1e',
+    icon: 'braces',
     days: 'Dni 7–8',
-    summary: 'Pobieranie elementów DOM, zdarzenia onclick, odczyt .value, zapis .innerHTML, podmiana .src, style.display, if/else i pętle.',
+    summary: 'Pobieranie elementów DOM, zdarzenia onclick, .value i .innerHTML, podmiana obrazów z src.includes, style.display oraz if/else i pętle.',
     lessons: [
       {
         id: 'js-dom-events',
-        title: 'DOM: pobieranie elementów, onclick, .value i .innerHTML',
+        title: 'DOM: getElementById, onclick, .value i .innerHTML',
         duration: '25 min',
-        theoryHtml: '<p>W zadaniach JS na INF.03 prawie zawsze wykonujesz ten sam schemat: użytkownik klika przycisk (zdarzenie <code>onclick</code>), funkcja pobiera dane z pola formularza przez <code>document.getElementById(\'id\').value</code> (lub <code>document.querySelector(\'#id\')</code>), wykonuje obliczenie i wpisuje wynik do elementu na stronie przez <code>.innerHTML</code>.</p>' +
-          '<p>Wartości z inputów są zawsze tekstem! Jeśli robisz dodawanie matematyczne, zamień tekst na liczbę funkcją <code>Number(...)</code> lub <code>parseFloat(...)</code>.</p>',
-        ckeTip: 'Jak rozkminić polecenie: w treści sprawdź, jak ma się nazywać funkcja, jakie id mają inputy i gdzie dokładnie wypisać wynik (np. akapit o id="wynik"). Jeśli skrypt się nie uruchamia, otwórz DevTools (F12 -> Konsola) i przeczytaj pierwszą czerwoną linię.',
+        lang: 'js',
+        theoryHtml: '<p>Typowy skrypt JS na egzaminie działa w trzech krokach: pobiera wartości z pól przez <code>document.getElementById(\'id\').value</code> (lub <code>document.querySelector(\'#id\')</code>), wykonuje logikę i zapisuje wynik przez <code>.innerHTML</code>.</p>' +
+          '<p>Właściwość <code>.value</code> zawsze zwraca napis (string). Przed dodawaniem lub porównywaniem liczb używaj <code>Number(...)</code> albo <code>parseFloat(...)</code>.</p>',
+        ckeTip: 'Sprawdź dokładną nazwę funkcji i identyfikatorów z arkusza. Jeśli po kliknięciu nic się nie dzieje, naciśnij F12 i otwórz Konsolę — pierwsza czerwona linia wskazuje numer wiersza i literówkę.',
         code: `function obliczSume() {
   const a = Number(document.getElementById('liczbaA').value);
   const b = Number(document.getElementById('liczbaB').value);
@@ -372,71 +385,84 @@ DELETE FROM klienci WHERE id = 4;`,
   wynik.innerHTML = 'Suma wynosi: ' + (a + b);
 }`,
         traps: [
-          'Dodawanie tekstów zamiast liczb ("2" + "3" daje "23" zamiast 5) bez Number().',
+          'Łączenie tekstów zamiast dodawania liczb ("2" + "3" === "23") bez Number().',
           'Mylenie .value (dla input, select) z .innerHTML (dla p, div, span).',
-          'Literówka w wielkości liter w getElementById (JS rozróżnia wielkość liter).'
+          'Zła wielkość liter w getElementById lub w nazwie id z HTML.'
         ]
       },
       {
         id: 'js-src-display',
-        title: 'Podmiana obrazków (.src) i ukrywanie sekcji (style.display)',
+        title: 'Obrazki (src.includes) i sekcje (style.display)',
         duration: '20 min',
-        theoryHtml: '<p>Dwa bardzo częste polecenia praktyczne to:</p>' +
+        lang: 'js',
+        theoryHtml: '<p>Dwa kluczowe wzorce w zadaniach takich jak INF.03-07-26.06-SG:</p>' +
           '<ul>' +
-          '<li><strong>Galeria / zmiana zdjęcia</strong>: pobierasz znacznik <code>img</code> i podmieniasz jego atrybut <code>obraz.src = \'nowe_zdjecie.jpg\';</code>.</li>' +
-          '<li><strong>Pokazywanie i ukrywanie sekcji</strong> (np. zakładki lub kroki formularza): zmieniasz styl <code>sekcja.style.display = \'none\';</code> (ukryj) albo <code>sekcja.style.display = \'block\';</code> (pokaż).</li>' +
+          '<li><strong>Sprawdzanie obrazka przez <code>src.includes(...)</code></strong>: przeglądarka zapisuje w <code>img.src</code> pełny adres URL (np. <code>http://localhost/kolko.png</code>). Dlatego porównanie <code>img.src === \'kolko.png\'</code> często zawodzi — używaj <code>img.src.includes(\'kolko.png\')</code>.</li>' +
+          '<li><strong>Przełączanie sekcji przez <code>style.display</code></strong>: <code>\'none\'</code> ukrywa blok, <code>\'block\'</code> (lub <code>\'flex\'</code>) pokazuje go ponownie.</li>' +
           '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: gdy arkusz prosi o przełączanie widoków bez przeładowania strony, najprostsze i najbardziej niezawodne rozwiązanie to ukryć wszystkie sekcje (display = \'none\') i pokazać tylko jedną wybraną (display = \'block\').',
-        code: `function zmienZdjecie(nazwaPliku) {
-  const duze = document.getElementById('duze-zdjecie');
-  duze.src = nazwaPliku;
+        ckeTip: 'Gdy masz zamieniać obrazek po kliknięciu albo sprawdzać, czy na polu stoi puste.png, zawsze sięgaj po element.src.includes(\'puste.png\'). To działa lokalnie z dysku i na localhost.',
+        code: `function przelaczObraz(idObrazu) {
+  const obraz = document.getElementById(idObrazu);
+
+  if (obraz.src.includes('puste.png')) {
+    obraz.src = 'kolko.png';
+  } else if (obraz.src.includes('kolko.png')) {
+    obraz.src = 'krzyzyk.png';
+  } else {
+    obraz.src = 'puste.png';
+  }
 }
 
 function pokazSekcje(idSekcji) {
-  document.getElementById('krok1').style.display = 'none';
-  document.getElementById('krok2').style.display = 'none';
+  document.getElementById('graczO').style.display = 'none';
+  document.getElementById('graczX').style.display = 'none';
   document.getElementById(idSekcji).style.display = 'block';
 }`,
         traps: [
-          'Użycie .innerHTML zamiast .src przy próbie podmiany obrazka img.',
-          'Zapomnienie o cudzysłowach wokół wartości stylu: \'none\' i \'block\'.',
-          'Zła ścieżka do pliku graficznego w .src (brak rozszerzenia .jpg/.png).'
+          'Porównywanie obraz.src === "kolko.png" zamiast obraz.src.includes("kolko.png").',
+          'Próba zmiany obrazka przez .innerHTML zamiast przez .src.',
+          'Brak apostrofów wokół wartości \'none\' lub \'block\' w style.display.'
         ]
       },
       {
         id: 'js-if-loops-board',
-        title: 'Instrukcje if/else, pętle i przykład planszy (kółko i krzyżyk)',
+        title: 'Instrukcje if/else, pętle i plansza kółko i krzyżyk',
         duration: '25 min',
-        theoryHtml: '<p>Instrukcja <code>if / else</code> pozwala reagować na wybór użytkownika (np. zmiana tury gracza X/O, sprawdzenie warunku rabatu). Pętla <code>for</code> przydaje się do przejścia po wszystkich polach tablicy lub kolekcji elementów zwróconej przez <code>document.querySelectorAll(\'.pole\')</code>.</p>' +
-          '<p>W prostym zadaniu planszy (np. kółko i krzyżyk bez sprawdzania wygranej) przechowujesz aktualnego gracza w zmiennej, ignorujesz kliknięcie na zajęte pole i po ruchu zmieniasz gracza z X na O (i odwrotnie).</p>',
-        ckeTip: 'Jak rozkminić polecenie: jeśli nie wiesz, od czego zacząć zadanie z kilkoma przyciskami, zapisz jedną zmienną stanu (np. let gracz = \'X\') i jedną funkcję obsługującą kliknięcie pola. To najczystszy i najłatwiejszy do debugowania kod.',
-        code: `let aktualnyGracz = 'X';
+        lang: 'js',
+        theoryHtml: '<p>Zmienna stanu (np. <code>let gracz = \'O\'</code>) połączona z <code>if / else</code> pozwala obsługiwać tury graczy i przełączać widoczny panel przez <code>style.display</code>. Pętla <code>for</code> z <code>document.querySelectorAll(\'.pole\')</code> ułatwia reset całej planszy jednym kliknięciem.</p>' +
+          '<p>W wariancie obrazkowym (INF.03-07-26.06-SG) sprawdzasz <code>obraz.src.includes(\'puste.png\')</code>, aby nie nadpisać zajętego pola, wstawiasz odpowiedni plik graficzny i zmieniasz turę.</p>',
+        ckeTip: 'W zadaniu z planszą najpierw upewnij się, że kliknięcie pustego pola wstawia obrazek/znak i zmienia turę. Dopiero potem dodaj blokadę nadpisywania i przycisk resetu — zyskujesz pewne punkty za każdą działającą część.',
+        code: `let aktualnyGracz = 'O';
 
-function ruchNaPlanszy(pole) {
-  if (pole.innerHTML !== '') {
+function ruchNaPlanszy(obraz) {
+  if (!obraz.src.includes('puste.png')) {
     return;
   }
-  pole.innerHTML = aktualnyGracz;
 
-  if (aktualnyGracz === 'X') {
-    aktualnyGracz = 'O';
-  } else {
+  if (aktualnyGracz === 'O') {
+    obraz.src = 'kolko.png';
     aktualnyGracz = 'X';
+    document.getElementById('sekcjaO').style.display = 'none';
+    document.getElementById('sekcjaX').style.display = 'block';
+  } else {
+    obraz.src = 'krzyzyk.png';
+    aktualnyGracz = 'O';
+    document.getElementById('sekcjaX').style.display = 'none';
+    document.getElementById('sekcjaO').style.display = 'block';
   }
-  document.getElementById('tura').innerHTML = 'Tura: ' + aktualnyGracz;
 }
 
 function wyczyscPlansze() {
   const pola = document.querySelectorAll('.pole');
   for (let i = 0; i < pola.length; i++) {
-    pola[i].innerHTML = '';
+    pola[i].src = 'puste.png';
   }
-  aktualnyGracz = 'X';
+  aktualnyGracz = 'O';
 }`,
         traps: [
-          'Użycie pojedynczego = (przypisanie) zamiast === (porównanie) wewnątrz if.',
-          'Brak sprawdzenia, czy pole jest puste — wtedy gracz może nadpisać zajęte pole.',
-          'Zapomnienie o zresetowaniu zmiennej aktualnyGracz przy czyszczeniu planszy.'
+          'Pojedyncze = (przypisanie) zamiast === (porównanie) w warunku if.',
+          'Brak return po wykryciu zajętego pola — kolejny gracz może je nadpisać.',
+          'Nieprzełączenie zmiennej aktualnyGracz lub sekcji display przy resecie.'
         ]
       }
     ]
@@ -444,72 +470,74 @@ function wyczyscPlansze() {
   {
     id: 'php',
     title: 'PHP + MySQLi',
-    icon: 'fa-server',
-    color: '#777bb4',
+    icon: 'server',
     days: 'Dni 9–10',
-    summary: 'Żelazny szablon połączenia MySQLi, pętla while z mysqli_fetch_array, obsługa $_POST oraz polskie znaki przez mysqli_set_charset.',
+    summary: 'Żelazny szablon mysqli_connect, pętla while z mysqli_fetch_array, kodowanie polskich znaków i obsługa $_POST.',
     lessons: [
       {
         id: 'php-mysqli-template',
         title: 'Żelazny szablon MySQLi: połącz, zapytaj, wypisz, zamknij',
         duration: '25 min',
-        theoryHtml: '<p>Prawie każdy skrypt PHP na INF.03 powtarza identyczne 5 kroków:</p>' +
+        lang: 'php',
+        theoryHtml: '<p>Praktycznie każdy skrypt PHP w arkuszu INF.03 wykonuje tę samą sekwencję pięciu kroków:</p>' +
           '<ul>' +
-          '<li>1. <code>mysqli_connect(\'localhost\', \'root\', \'\', \'nazwa_bazy\')</code> — otwarcie połączenia.</li>' +
-          '<li>2. <code>mysqli_set_charset($conn, \'utf8\')</code> — poprawne polskie znaki w wynikach z bazy.</li>' +
-          '<li>3. <code>mysqli_query($conn, $sql)</code> — wykonanie zapytania SQL.</li>' +
-          '<li>4. <code>while ($row = mysqli_fetch_array($res))</code> — przejście po wierszach i <code>echo</code>.</li>' +
-          '<li>5. <code>mysqli_close($conn)</code> — zamknięcie połączenia na końcu skryptu.</li>' +
+          '<li>1. <code>mysqli_connect(\'localhost\', \'root\', \'\', \'baza\')</code> — otwarcie połączenia.</li>' +
+          '<li>2. <code>mysqli_set_charset($conn, \'utf8\')</code> — poprawne polskie znaki.</li>' +
+          '<li>3. <code>mysqli_query($conn, $sql)</code> — wysłanie zapytania z pliku <code>kwerendy.txt</code>.</li>' +
+          '<li>4. <code>while ($row = mysqli_fetch_array($res))</code> — iteracja po wynikach i <code>echo</code>.</li>' +
+          '<li>5. <code>mysqli_close($conn)</code> — zamknięcie połączenia.</li>' +
           '</ul>',
-        ckeTip: 'Jak rozkminić polecenie: naucz się tego szablonu na pamięć. Na egzaminie zmienia się tylko nazwa bazy, treść zmiennej $sql (którą przeklejasz ze sprawdzonego kwerendy.txt!) oraz nazwy kolumn w $row[\'kolumna\'].',
+        ckeTip: 'Naucz się tych pięciu linii na pamięć. Na egzaminie podmieniasz tylko nazwę bazy, treść $sql oraz nazwy kolumn (lub aliasów AS) w $row[\'...\']. Pamiętaj, że skrypt testujesz przez http://localhost/...!',
         code: `<?php
-$conn = mysqli_connect('localhost', 'root', '', 'sklep');
+$conn = mysqli_connect('localhost', 'root', '', 'gryTowarzyskie');
 mysqli_set_charset($conn, 'utf8');
 
-$sql = "SELECT nazwa, cena FROM produkty";
+$sql = "SELECT nazwa, czasRozgrywki FROM gry WHERE maxGraczy > 4";
 $res = mysqli_query($conn, $sql);
 
 while ($row = mysqli_fetch_array($res)) {
   echo "<tr>";
   echo "<td>" . $row['nazwa'] . "</td>";
-  echo "<td>" . $row['cena'] . " zł</td>";
+  echo "<td>" . $row['czasRozgrywki'] . " min</td>";
   echo "</tr>";
 }
 
 mysqli_close($conn);
 ?>`,
         traps: [
-          'Brak mysqli_set_charset($conn, \'utf8\') — polskie litery zamieniają się w znaki zapytania.',
-          'Zapomnienie o mysqli_close($conn) — w wielu kluczach CKE jest za to osobny punkt.',
-          'Literówka w nazwie kolumny w $row[\'...\'] (musi być identyczna jak w bazie lub aliasie AS).'
+          'Brak mysqli_set_charset($conn, \'utf8\') — polskie litery psują się w HTML.',
+          'Zapomnienie o mysqli_close($conn) — często osobny punkt w kluczu CKE.',
+          'Niezgodna wielkość liter w nazwie kolumny wewnątrz $row[\'...\'].'
         ]
       },
       {
         id: 'php-post-insert',
-        title: 'Obsługa formularza $_POST i zapis do bazy',
+        title: 'Obsługa formularza $_POST i zapis INSERT',
         duration: '25 min',
-        theoryHtml: '<p>Gdy użytkownik wysyła formularz metodą <code>POST</code>, dane trafiają do tablicy superglobalnej <code>$_POST[\'nazwa_pola\']</code>. Przed wykonaniem kodu sprawdź przez <code>if (isset($_POST[\'wyslij\']))</code> lub <code>!empty($_POST[\'imie\'])</code>, czy formularz został rzeczywiście wysłany.</p>' +
-          '<p>W bezpiecznym nawyku zawsze najpierw sprawdzaj, czy wszystkie wymagane pola są wypełnione, a dopiero potem buduj zapytanie <code>INSERT INTO</code> i wywołuj <code>mysqli_query($conn, $sql)</code>.</p>',
-        ckeTip: 'Jak rozkminić polecenie: jeśli po wysłaniu formularza wyskakuje błąd Undefined index, sprawdź, czy atrybut name w HTML dokładnie zgadza się z kluczem w $_POST[\'...\'] w PHP. Przy testowaniu zapytania INSERT wypisz tymczasowo $sql przez echo, żeby zobaczyć, co trafiło do MySQL.',
+        lang: 'php',
+        theoryHtml: '<p>Po wysłaniu formularza <code>method="post"</code> wartości trafiają do <code>$_POST[\'name\']</code>. Zawsze owijaj logikę zapisu warunkiem <code>if (!empty($_POST[\'...\']))</code> lub <code>if (isset($_POST[\'wyslij\']))</code>, aby skrypt nie wykonywał pustego zapytania przy pierwszym otwarciu strony.</p>' +
+          '<p>W zapytaniu <code>INSERT INTO</code> napisy ujmuj w apostrofy, a liczby możesz wstawiać po rzutowaniu np. <code>(int)$_POST[\'czas\']</code>. Po zakończonej operacji zamknij połączenie przez <code>mysqli_close($conn)</code>.</p>',
+        ckeTip: 'W razie błędu Undefined array key porównaj atrybut name w formularzu HTML z kluczem w $_POST. Jeśli INSERT nie dodaje wiersza, wyświetl tymczasowo $sql przez echo i wklej go do zakładki SQL w phpMyAdmin.',
         code: `<?php
-$conn = mysqli_connect('localhost', 'root', '', 'rezerwacje');
+$conn = mysqli_connect('localhost', 'root', '', 'gryTowarzyskie');
 mysqli_set_charset($conn, 'utf8');
 
-if (!empty($_POST['imie']) && !empty($_POST['liczba'])) {
-  $imie = $_POST['imie'];
-  $liczba = $_POST['liczba'];
+if (!empty($_POST['nazwa']) && !empty($_POST['czas'])) {
+  $nazwa = $_POST['nazwa'];
+  $czas = (int)$_POST['czas'];
+  $potrzebne = $_POST['potrzebne'];
 
-  $sql = "INSERT INTO goscie (imie, liczba_osob) VALUES ('$imie', '$liczba')";
+  $sql = "INSERT INTO gry (nazwa, czasRozgrywki, potrzebne) VALUES ('$nazwa', $czas, '$potrzebne')";
   mysqli_query($conn, $sql);
-  echo "<p>Zapisano rezerwację dla: $imie</p>";
+  echo "<p>Dodano grę: $nazwa</p>";
 }
 
 mysqli_close($conn);
 ?>`,
         traps: [
-          'Brak sprawdzenia isset() lub !empty() — przy pierwszym wejściu na stronę PHP próbuje wstawić puste dane.',
-          'Niezgodność atrybutu name w HTML z kluczem w $_POST w PHP.',
-          'Brak apostrofów wokół wartości tekstowych w zapytaniu SQL VALUES (\'$imie\', ...).'
+          'Brak sprawdzenia isset() lub !empty() — próba INSERT przy pierwszym ładowaniu strony.',
+          'Różna nazwa pola w HTML name="..." i w PHP $_POST[\'...\'].',
+          'Brak apostrofów wokół wartości tekstowych w VALUES (\'$nazwa\', ...).'
         ]
       }
     ]

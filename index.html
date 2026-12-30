@@ -1,105 +1,93 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="pl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INF.03 Trener — Egzamin Praktyczny 12.01.2027</title>
+  <title>INF.03 — Pracownia egzaminacyjna</title>
+  <meta name="description" content="Spokojna, praktyczna pracownia do nauki przed egzaminem zawodowym INF.03: lekcje, zadania HTML/CSS/JS/SQL/PHP, quizy, stoper egzaminacyjny i checklista CKE.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E03%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('inf03_studio_v2');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light')) {
+            document.documentElement.setAttribute('data-theme', parsed.theme);
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors and keep default light theme
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div class="app-shell">
     <!-- Mobile top bar -->
     <header class="mobile-header">
-      <button id="menu-toggle" class="icon-btn" aria-label="Otwórz menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <button id="menu-toggle" class="icon-btn" type="button" aria-label="Otwórz menu" aria-controls="sidebar" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+          <line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/>
+          <line x1="3.5" y1="12" x2="20.5" y2="12"/>
+          <line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/>
+        </svg>
       </button>
-      <div class="mobile-brand">INF.03 <span>Trener</span></div>
-      <button id="theme-toggle-mobile" class="icon-btn" aria-label="Przełącz motyw"></button>
+      <div class="mobile-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">03</span>
+        <span class="mobile-brand-name">INF.03</span>
+      </div>
+      <button id="theme-toggle-mobile" class="icon-btn" type="button" aria-label="Przełącz motyw"></button>
     </header>
 
-    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Sidebar -->
+    <!-- Left navigation sidebar (244px) -->
     <aside id="sidebar" class="sidebar" aria-label="Nawigacja główna">
-      <div class="sidebar-header">
+      <div class="sidebar-top">
         <div class="brand">
-          <div class="brand-logo">03</div>
-          <div class="brand-text">
-            <strong>INF.03 Trener</strong>
-            <small>Egzamin 12.01.2027</small>
+          <div class="brand-mark" aria-hidden="true">03</div>
+          <div class="brand-copy">
+            <strong class="brand-title">INF.03</strong>
+            <span class="brand-subtitle">Pracownia egzaminacyjna</span>
           </div>
         </div>
+        <div id="sidebar-countdown" class="sidebar-countdown"></div>
       </div>
 
-      <nav class="nav-list" id="nav-list">
-        <button class="nav-item active" data-view="dashboard">
-          <span class="nav-icon">🏠</span>
-          <span class="nav-label">Dashboard</span>
-        </button>
-        <button class="nav-item" data-view="plan">
-          <span class="nav-icon">📅</span>
-          <span class="nav-label">Plan 12 dni</span>
-        </button>
-        <button class="nav-item" data-view="lessons">
-          <span class="nav-icon">📚</span>
-          <span class="nav-label">Lekcje</span>
-        </button>
-        <button class="nav-item" data-view="quizzes">
-          <span class="nav-icon">⚡</span>
-          <span class="nav-label">Quizy</span>
-        </button>
-        <button class="nav-item" data-view="sandbox">
-          <span class="nav-icon">🧪</span>
-          <span class="nav-label">Piaskownica</span>
-        </button>
-        <button class="nav-item" data-view="checklist">
-          <span class="nav-icon">✅</span>
-          <span class="nav-label">Checklista CKE</span>
-        </button>
-      </nav>
+      <nav id="nav-list" class="nav-list" aria-label="Sekcje pracowni"></nav>
 
       <div class="sidebar-footer">
-        <div class="mini-stats">
-          <div class="mini-stat">
-            <span class="mini-stat-value" id="sidebar-xp">0 XP</span>
-            <span class="mini-stat-label">Doświadczenie</span>
-          </div>
-          <div class="mini-stat">
-            <span class="mini-stat-value" id="sidebar-streak">1 dzień</span>
-            <span class="mini-stat-label">Seria</span>
-          </div>
+        <div id="sidebar-progress" class="sidebar-progress"></div>
+        <div class="sidebar-controls">
+          <button id="theme-toggle" class="sidebar-utility-btn" type="button" aria-label="Przełącz motyw kolorystyczny"></button>
+          <div id="sidebar-backup" class="sidebar-backup"></div>
         </div>
-        <button id="theme-toggle" class="theme-btn" type="button">
-          <span id="theme-icon">☀️</span>
-          <span id="theme-label">Tryb jasny</span>
-        </button>
       </div>
     </aside>
 
-    <!-- Main content -->
-    <main class="main-content">
-      <div id="view-dashboard" class="view active"></div>
-      <div id="view-plan" class="view"></div>
-      <div id="view-lessons" class="view"></div>
-      <div id="view-quizzes" class="view"></div>
-      <div id="view-sandbox" class="view">
-        <div class="view-header">
-          <div>
-            <h1>Piaskownica Live Lab</h1>
-            <p class="subtitle">Ćwicz HTML, CSS, JavaScript i zapytania bezpośrednio w przeglądarce — w pełni offline.</p>
-          </div>
-        </div>
-        <div id="sandbox-root" class="sandbox-root"></div>
-      </div>
-      <div id="view-checklist" class="view"></div>
+    <!-- Main workspace -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <section id="view-dashboard" class="view active" aria-label="Przegląd postępów"></section>
+      <section id="view-plan" class="view" aria-label="Plan nauki 12 dni"></section>
+      <section id="view-lessons" class="view" aria-label="Lekcje i teoria"></section>
+      <section id="view-tasks" class="view" aria-label="Zadania praktyczne"></section>
+      <section id="view-quizzes" class="view" aria-label="Quizy powtórkowe"></section>
+      <section id="view-exam" class="view" aria-label="Egzamin próbny i checklista CKE"></section>
+      <section id="view-cheatsheet" class="view" aria-label="Ściąga referencyjna"></section>
+      <section id="view-notes" class="view" aria-label="Notatki i kopia zapasowa"></section>
     </main>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <script src="js/icons.js"></script>
+  <script src="js/highlight.js"></script>
   <script src="js/data-lessons.js"></script>
   <script src="js/data-quizzes.js"></script>
-  <script src="js/sandbox.js"></script>
+  <script src="js/data-tasks-web.js"></script>
+  <script src="js/data-tasks-backend.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
