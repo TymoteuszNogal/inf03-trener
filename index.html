@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INF.03 Trener — Egzamin Praktyczny 12.01.2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile top bar -->
+    <header class="mobile-header">
+      <button id="menu-toggle" class="icon-btn" aria-label="Otwórz menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="mobile-brand">INF.03 <span>Trener</span></div>
+      <button id="theme-toggle-mobile" class="icon-btn" aria-label="Przełącz motyw"></button>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Nawigacja główna">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">03</div>
+          <div class="brand-text">
+            <strong>INF.03 Trener</strong>
+            <small>Egzamin 12.01.2027</small>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="plan">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">Plan 12 dni</span>
+        </button>
+        <button class="nav-item" data-view="lessons">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Lekcje</span>
+        </button>
+        <button class="nav-item" data-view="quizzes">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Quizy</span>
+        </button>
+        <button class="nav-item" data-view="sandbox">
+          <span class="nav-icon">🧪</span>
+          <span class="nav-label">Piaskownica</span>
+        </button>
+        <button class="nav-item" data-view="checklist">
+          <span class="nav-icon">✅</span>
+          <span class="nav-label">Checklista CKE</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="sidebar-xp">0 XP</span>
+            <span class="mini-stat-label">Doświadczenie</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="sidebar-streak">1 dzień</span>
+            <span class="mini-stat-label">Seria</span>
+          </div>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Tryb jasny</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <div id="view-dashboard" class="view active"></div>
+      <div id="view-plan" class="view"></div>
+      <div id="view-lessons" class="view"></div>
+      <div id="view-quizzes" class="view"></div>
+      <div id="view-sandbox" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Piaskownica Live Lab</h1>
+            <p class="subtitle">Ćwicz HTML, CSS, JavaScript i zapytania bezpośrednio w przeglądarce — w pełni offline.</p>
+          </div>
+        </div>
+        <div id="sandbox-root" class="sandbox-root"></div>
+      </div>
+      <div id="view-checklist" class="view"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data-lessons.js"></script>
+  <script src="js/data-quizzes.js"></script>
+  <script src="js/sandbox.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
